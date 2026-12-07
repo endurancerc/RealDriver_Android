@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF050A0E">
+
+    <!-- Layer 0: Grid + scanlines background -->
+    <com.endurancerc.realdriver.ui.CyberGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Layer 1: Main content -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- TOP HEADER PULSE BAR -->
+        <View
+            android:id="@+id/headerBar"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@drawable/gradient_topbar"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollView
+            android:id="@+id/settingsScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            app:layout_constraintTop_toBottomOf="@+id/headerBar"
+            app:layout_constraintBottom_toTopOf="@+id/backToCallBtn">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:paddingTop="24dp"
+                android:paddingBottom="12dp">
+
+                <!-- ══ JOYSTICK AXIS MAPPING ══ -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="[ JOYSTICK AXIS MAPPING ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:paddingBottom="14dp"/>
+
+                <!-- X Axis row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="X  AXIS"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerXChannel"
+                        android:layout_width="130dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+
+                </LinearLayout>
+
+                <!-- Y Axis row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="28dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Y  AXIS"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerYChannel"
+                        android:layout_width="130dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+
+                </LinearLayout>
+
+                <!-- X sensitivity -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="X  SENSITIVITY" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <Spinner
+                        android:id="@+id/spinnerXSens"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+                </LinearLayout>
+
+                <!-- Y sensitivity -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="28dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="Y  SENSITIVITY" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <Spinner
+                        android:id="@+id/spinnerYSens"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+                </LinearLayout>
+
+                <!-- DIVIDER -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1A00E5FF"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- ══ CHANNEL OUTPUT FILTER ══ -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="[ CHANNEL OUTPUT FILTER ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="DISABLED CHANNELS WILL NOT BE FORWARDED TO USB"
+                    android:textColor="#FF2A5060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:paddingBottom="14dp"/>
+
+                <!-- Channel toggle grid — populated programmatically in SettingsActivity -->
+                <GridLayout
+                    android:id="@+id/channelGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="8"
+                    android:useDefaultMargins="false"/>
+
+                <!-- Enable all / Disable all -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnEnableAll"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="6dp"
+                        android:text="[ ENABLE ALL ]"
+                        android:textColor="#FF2A7080"
+                        android:textSize="8sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.1"
+                        android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnDisableAll"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="6dp"
+                        android:text="[ DISABLE ALL ]"
+                        android:textColor="#FFFF3C5F"
+                        android:textSize="8sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.1"
+                        android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+                <!-- DIVIDER -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1A00E5FF"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- ══ DIRECT WI-FI ══ -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="[ DIRECT WI-FI ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:paddingBottom="14dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="CONTROLLER  IP"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <EditText
+                        android:id="@+id/directIpInput"
+                        android:layout_width="150dp"
+                        android:layout_height="match_parent"
+                        android:text="192.168.4.1"
+                        android:textColor="#FF00E5FF"
+                        android:textColorHint="#FF4A7888"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:inputType="text"
+                        android:digits="0123456789."
+                        android:gravity="center"
+                        android:background="@drawable/cyber_input"
+                        android:paddingHorizontal="8dp"/>
+
+                </LinearLayout>
+
+                <!-- Video rotation -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="VIDEO  ROTATION"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerDirectRotation"
+                        android:layout_width="130dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+
+                </LinearLayout>
+
+                <!-- Video flip (horizontal mirror) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="FLIP  (MIRROR)" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/directFlipBtn"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:text="OFF" android:textSize="9sp" android:fontFamily="monospace"
+                        android:letterSpacing="0.1" android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+                </LinearLayout>
+
+                <!-- Video invert (vertical flip) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="28dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="INVERT  (V-FLIP)" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/directInvertBtn"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:text="OFF" android:textSize="9sp" android:fontFamily="monospace"
+                        android:letterSpacing="0.1" android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1A00E5FF"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- ══ CHANNEL SETUP (endpoints + invert) ══ -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="[ CHANNEL SETUP ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ENDPOINTS (µs) APPLY TO THE CONTROLLER — CONNECT DIRECT WI-FI FIRST"
+                    android:textColor="#FF2A5060"
+                    android:textSize="7sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:paddingBottom="14dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="CHANNEL" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <Spinner
+                        android:id="@+id/spinnerEpChannel"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="MIN  (µs)" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <EditText
+                        android:id="@+id/epMinInput"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:inputType="number" android:digits="0123456789"
+                        android:textColor="#FF00E5FF" android:textSize="11sp" android:gravity="center"
+                        android:fontFamily="monospace" android:background="@drawable/cyber_input"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="MID  (µs)" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <EditText
+                        android:id="@+id/epMidInput"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:inputType="number" android:digits="0123456789"
+                        android:textColor="#FF00E5FF" android:textSize="11sp" android:gravity="center"
+                        android:fontFamily="monospace" android:background="@drawable/cyber_input"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="MAX  (µs)" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <EditText
+                        android:id="@+id/epMaxInput"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:inputType="number" android:digits="0123456789"
+                        android:textColor="#FF00E5FF" android:textSize="11sp" android:gravity="center"
+                        android:fontFamily="monospace" android:background="@drawable/cyber_input"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+                    <TextView
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="INVERT" android:textColor="#FF2A5060" android:textSize="9sp"
+                        android:fontFamily="monospace" android:letterSpacing="0.2"/>
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/epInvertBtn"
+                        android:layout_width="130dp" android:layout_height="match_parent"
+                        android:text="OFF" android:textSize="9sp" android:fontFamily="monospace"
+                        android:letterSpacing="0.1" android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/epApplyBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:text="[ APPLY TO CONTROLLER ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.15"
+                    android:background="@drawable/cyber_button"
+                    android:layout_marginBottom="28dp"
+                    android:stateListAnimator="@null"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1A00E5FF"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- ══ TELEMETRY — FIREBASE ══ -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="[ TELEMETRY — FIREBASE ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:paddingBottom="14dp"/>
+
+                <!-- GPS row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="GPS  TO  FIREBASE"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnGpsFirebaseOn"
+                        android:layout_width="58dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:text="ON"
+                        android:textSize="8sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.1"
+                        android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnGpsFirebaseOff"
+                        android:layout_width="58dp"
+                        android:layout_height="match_parent"
+                        android:text="OFF"
+                        android:textSize="8sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.1"
+                        android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+                <!-- ACCEL row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="ACCEL  TO  FIREBASE"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnAccelFirebaseOn"
+                        android:layout_width="58dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:text="ON"
+                        android:textSize="8sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.1"
+                        android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnAccelFirebaseOff"
+                        android:layout_width="58dp"
+                        android:layout_height="match_parent"
+                        android:text="OFF"
+                        android:textSize="8sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.1"
+                        android:background="@drawable/cyber_button"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+                <!-- ACCEL INTERVAL row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="28dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="ACCEL  INTERVAL"
+                        android:textColor="#FF2A5060"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerAccelInterval"
+                        android:layout_width="130dp"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/cyber_button"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- BACK TO CALL BUTTON -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/backToCallBtn"
+            android:layout_width="220dp"
+            android:layout_height="48dp"
+            android:text="[ BACK TO CALL ]"
+            android:textColor="#FF00E5FF"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.2"
+            android:background="@drawable/cyber_button"
+            android:stateListAnimator="@null"
+            android:layout_marginBottom="6dp"
+            app:layout_constraintBottom_toTopOf="@+id/statusBar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- BOTTOM STATUS BAR -->
+        <LinearLayout
+            android:id="@+id/statusBar"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:background="#F0050A0E"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <com.endurancerc.realdriver.ui.BlinkDotView
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="8dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SYS.ONLINE · REALDRIVER v2.43 · ENDURANCE R/C"
+                android:textColor="#FF2A5060"
+                android:textSize="8sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.2"/>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

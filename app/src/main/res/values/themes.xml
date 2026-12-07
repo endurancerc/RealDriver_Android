@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        SplashActivity theme — extends the Compat SplashScreen theme so that
+        installSplashScreen() keeps the OS splash visible until the first frame
+        of SplashActivity is drawn, eliminating the double-screen flash on API 31+.
+        postSplashScreenTheme restores the real app theme after the handoff.
+    -->
+    <style name="Theme.RealDriver.Splash" parent="Theme.SplashScreen">
+        <!-- Solid dark fill — matches SplashActivity's first frame exactly -->
+        <item name="windowSplashScreenBackground">#FF050A0E</item>
+        <!-- Transparent icon so the system splash shows ONLY the dark background,
+             no R icon.  SplashActivity immediately shows the full animation. -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_transparent</item>
+        <item name="windowSplashScreenIconBackgroundColor">#FF050A0E</item>
+        <!-- Swap back to the real app theme once SplashActivity draws -->
+        <item name="postSplashScreenTheme">@style/Theme.JavaWebRTCYouTube</item>
+        <!-- Pre-API-31: windowBackground is the only splash mechanism available -->
+        <item name="android:windowBackground">#FF050A0E</item>
+    </style>
+
+    <style name="Theme.JavaWebRTCYouTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryVariant">@color/panel</item>
+        <item name="colorOnPrimary">@color/bg</item>
+        <item name="colorSecondary">@color/accent2</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+</resources>

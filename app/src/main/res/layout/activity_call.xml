@@ -1,0 +1,740 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF050A0E"
+    android:keepScreenOn="true">
+
+    <!-- ── Layer 0: Grid + scanlines ── -->
+    <com.endurancerc.realdriver.ui.CyberGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- ── Layer 1: All content ── -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Pulsing top border bar -->
+        <View
+            android:id="@+id/headerBar"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@drawable/gradient_topbar"
+            android:layout_alignParentTop="true"/>
+
+
+        <!-- ── Pre-call: who to call ── -->
+        <LinearLayout
+            android:id="@+id/whoToCallLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/headerBar"
+            android:layout_above="@id/statusBar"
+            android:orientation="vertical">
+
+            <!-- Logo -->
+            <LinearLayout
+                android:id="@+id/callHeaderLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <com.endurancerc.realdriver.ui.GlowTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="REAL"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.15"/>
+
+                <com.endurancerc.realdriver.ui.GlowTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DRIVER"
+                    android:textColor="#FFFF3D6B"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.15"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/callSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:text="&#9658;  REMOTE LINK  &#9668;"
+                android:textColor="#FF4A7888"
+                android:textSize="10sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.25"/>
+
+            <!-- Cyber card panel (fixed height — controls only) -->
+            <com.endurancerc.realdriver.ui.CyberCardView
+                android:id="@+id/callCard"
+                android:layout_width="300dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
+                android:paddingTop="28dp"
+                android:paddingBottom="28dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <!-- USER_CALLSIGN + avatar row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="bottom"
+                        android:layout_marginBottom="14dp">
+
+                        <!-- Callsign label + input; input fills available width up to the avatar -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:id="@+id/callsignLabelRow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintStart_toStartOf="parent">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="//"
+                                    android:textColor="#FFFF3D6B"
+                                    android:textSize="9sp"
+                                    android:fontFamily="monospace"
+                                    android:letterSpacing="0.3"/>
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text=" USER_CALLSIGN"
+                                    android:textColor="#FF00E5FF"
+                                    android:textSize="9sp"
+                                    android:fontFamily="monospace"
+                                    android:letterSpacing="0.3"/>
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:id="@+id/callsignInputFrame"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginTop="6dp"
+                                app:layout_constraintTop_toBottomOf="@id/callsignLabelRow"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent">
+
+                                <EditText
+                                    android:id="@+id/myCallsignInput"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:hint="callsign"
+                                    android:textColor="#FF00E5FF"
+                                    android:textColorHint="#FF4A7888"
+                                    android:textSize="13sp"
+                                    android:fontFamily="monospace"
+                                    android:background="@drawable/cyber_input"
+                                    android:paddingHorizontal="14dp"
+                                    android:gravity="center_vertical"
+                                    android:inputType="text"
+                                    android:maxLength="32"
+                                    android:imeOptions="actionDone"/>
+
+                                <TextView
+                                    android:id="@+id/callsignSaveBadge"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical|end"
+                                    android:layout_marginEnd="10dp"
+                                    android:text="✓ SAVED"
+                                    android:textColor="#FF00FF88"
+                                    android:textSize="9sp"
+                                    android:fontFamily="monospace"
+                                    android:letterSpacing="0.2"
+                                    android:visibility="invisible"/>
+
+                            </FrameLayout>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Avatar circle: first profilePic from Firebase (or initial fallback) -->
+                        <FrameLayout
+                            android:id="@+id/userAvatarView"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="12dp"
+                            android:background="@drawable/circle_background">
+
+                            <TextView
+                                android:id="@+id/userAvatarInitial"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="?"
+                                android:textColor="#FF00E5FF"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:fontFamily="monospace"/>
+
+                            <ImageView
+                                android:id="@+id/userAvatarImage"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone"/>
+
+                        </FrameLayout>
+
+                    </LinearLayout>
+
+                    <!-- Target label -->
+<LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="//"
+                            android:textColor="#FFFF3D6B"
+                            android:textSize="9sp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.3"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" TARGET_USER"
+                            android:textColor="#FF00E5FF"
+                            android:textSize="9sp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.3"/>
+                    </LinearLayout>
+
+                    <Spinner
+                        android:id="@+id/targetSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/cyber_input"
+                        android:paddingHorizontal="14dp"
+                        android:gravity="center_vertical"
+                        android:popupBackground="#FF050A0E"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/callBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="[ CONNECT ]"
+                        android:textColor="@color/cyber_button_text"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"
+                        android:background="@drawable/cyber_button"
+                        android:layout_marginTop="14dp"
+                        android:stateListAnimator="@null"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/directWifiBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="[ DIRECT WI-FI ]"
+                        android:textColor="@color/cyber_button_text"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.2"
+                        android:background="@drawable/cyber_button"
+                        android:layout_marginTop="8dp"
+                        android:stateListAnimator="@null"/>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/logoutBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="[ LOGOUT ]"
+                        android:textColor="#FFFF3D6B"
+                        android:textSize="10sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.15"
+                        android:background="@drawable/cyber_input"
+                        android:layout_marginTop="8dp"
+                        android:stateListAnimator="@null"/>
+
+                    <!-- Auto-answer toggle -->
+                    <LinearLayout
+                        android:id="@+id/autoAnswerLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/cyber_input"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="10dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="AUTO ANSWER"
+                            android:textColor="#FF4A7888"
+                            android:textSize="10sp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.1"/>
+
+                        <!-- OFF button -->
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/autoAnswerOff"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
+                            android:text="OFF"
+                            android:textSize="10sp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.15"
+                            android:textColor="#FFFF3D6B"
+                            android:background="@drawable/cyber_toggle_off_active"
+                            android:stateListAnimator="@null"
+                            android:layout_marginEnd="4dp"/>
+
+                        <!-- ON button -->
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/autoAnswerOn"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
+                            android:text="ON"
+                            android:textSize="10sp"
+                            android:fontFamily="monospace"
+                            android:letterSpacing="0.15"
+                            android:textColor="#FF4A7888"
+                            android:background="@drawable/cyber_toggle_inactive"
+                            android:stateListAnimator="@null"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.endurancerc.realdriver.ui.CyberCardView>
+
+            <!-- System log — fills all remaining space down to the status bar -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#2200E5FF"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="16dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="4dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="//"
+                    android:textColor="#FFFF3D6B"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.3"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" SYSTEM_LOG"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.3"/>
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/statusLogScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="8dp"
+                android:background="#0A00E5FF"
+                android:fadeScrollbars="false">
+
+                <TextView
+                    android:id="@+id/statusLogText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text=""
+                    android:textColor="#FF00E5FF"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:lineSpacingMultiplier="1.4"/>
+
+            </ScrollView>
+
+        </LinearLayout>
+
+        <!-- ── Active call layout ── -->
+        <RelativeLayout
+            android:id="@+id/callLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="gone">
+
+            <!-- Remote video fullscreen -->
+            <org.webrtc.SurfaceViewRenderer
+                android:id="@+id/remote_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <!-- Direct Wi-Fi UDP video feed (shown only in direct mode).
+                 Frames arrive over UDP:2222 and are decoded in UdpVideoClient;
+                 the controller no longer serves MJPEG. -->
+            <com.endurancerc.realdriver.ui.JpegVideoView
+                android:id="@+id/direct_video_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#000000"
+                android:visibility="gone"/>
+
+            <!-- Local video PiP -->
+            <org.webrtc.SurfaceViewRenderer
+                android:id="@+id/local_view"
+                android:layout_width="100dp"
+                android:layout_height="130dp"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentStart="true"
+                android:layout_margin="12dp"
+                android:elevation="8dp"/>
+
+            <!-- Remote feed callsign label — top center -->
+            <TextView
+                android:id="@+id/remoteFeedLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"
+                android:layout_margin="12dp"
+                android:text=""
+                android:textColor="#FF00E5FF"
+                android:textSize="10sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.2"
+                android:elevation="10dp"/>
+
+            <!-- Local feed callsign label — bottom of PiP -->
+            <TextView
+                android:id="@+id/localFeedLabel"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:layout_alignBottom="@id/local_view"
+                android:layout_alignStart="@id/local_view"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#FF00E5FF"
+                android:textSize="9sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.2"
+                android:elevation="10dp"/>
+
+            <!-- Controls bar -->
+            <com.endurancerc.realdriver.ui.CyberCardView
+                android:id="@+id/controlsBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp">
+
+                <!-- Icon buttons row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/controls"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/mic_button"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:background="@drawable/circle_background"
+                            android:padding="11dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:srcCompat="@drawable/ic_baseline_mic_off_24"
+                            app:tint="@color/accent"/>
+
+                        <ImageView
+                            android:id="@+id/video_button"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:background="@drawable/circle_background"
+                            android:padding="11dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:srcCompat="@drawable/ic_baseline_videocam_off_24"
+                            app:tint="@color/accent"/>
+
+                        <ImageView
+                            android:id="@+id/end_call_button"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:background="@drawable/circle_background_danger"
+                            android:padding="11dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:srcCompat="@drawable/ic_baseline_call_end_24"
+                            app:tint="@color/accent2"/>
+
+                        <ImageView
+                            android:id="@+id/switch_camera_button"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:background="@drawable/circle_background"
+                            android:padding="11dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:srcCompat="@drawable/ic_baseline_cameraswitch_24"
+                            app:tint="@color/accent"/>
+
+                        <ImageView
+                            android:id="@+id/settingsButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:background="@drawable/circle_background"
+                            android:padding="11dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:srcCompat="@drawable/ic_gear_24"
+                            app:tint="@color/accent"/>
+
+                        <ImageView
+                            android:id="@+id/joystick_button"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:background="@drawable/circle_background"
+                            android:padding="11dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:srcCompat="@drawable/ic_arrow_down_24"
+                            app:tint="@color/accent"/>
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+            </com.endurancerc.realdriver.ui.CyberCardView>
+
+            <!-- Joystick overlay -->
+            <RelativeLayout
+                android:id="@+id/joystickLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/gearButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/circle_background"
+                    android:padding="11dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:srcCompat="@drawable/ic_arrow_back_24"
+                    app:tint="@color/accent"/>
+
+                <com.endurancerc.realdriver.ui.JoystickView
+                    android:id="@+id/joystickView"
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentEnd="true"/>
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <!-- ── Dim overlay behind incoming call modal ── -->
+        <View
+            android:id="@+id/incomingDimOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#E0050A0E"
+            android:visibility="gone"/>
+
+        <!-- ── Incoming call banner (centered modal) ── -->
+        <com.endurancerc.realdriver.ui.CyberCardView
+            android:id="@+id/incomingCallLayout"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:visibility="gone"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="INCOMING_CONNECTION //"
+                    android:textColor="#FF4A7888"
+                    android:textSize="9sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.3"
+                    android:layout_marginBottom="10dp"/>
+
+                <TextView
+                    android:id="@+id/incomingNameTV"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="INCOMING CONNECTION"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="13sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:layout_marginBottom="20dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/acceptButton"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:src="@drawable/ic_accept"
+                        android:background="@drawable/circle_background"
+                        android:padding="12dp"
+                        android:layout_marginEnd="24dp"
+                        app:backgroundTint="@color/transparent"/>
+
+                    <ImageView
+                        android:id="@+id/rejectButton"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:src="@drawable/ic_reject"
+                        android:background="@drawable/circle_background_danger"
+                        android:padding="12dp"
+                        app:backgroundTint="@color/transparent"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.endurancerc.realdriver.ui.CyberCardView>
+
+        <!-- ── Bottom status bar ── -->
+        <LinearLayout
+            android:id="@+id/statusBar"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:layout_alignParentBottom="true"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:background="#F0050A0E">
+
+            <com.endurancerc.realdriver.ui.BlinkDotView
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="8dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SYS.ONLINE · REALDRIVER v2.43 · ENDURANCE R/C"
+                android:textColor="#FF2A5060"
+                android:textSize="8sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.2"/>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- Direct Wi-Fi connecting overlay (top-most) -->
+    <LinearLayout
+        android:id="@+id/directConnectingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#DD050A0E"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:indeterminateTint="#FF00E5FF"/>
+
+        <TextView
+            android:id="@+id/directConnectingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="JOINING CONTROLLER …"
+            android:textColor="#FF00E5FF"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.2"/>
+
+    </LinearLayout>
+
+</FrameLayout>

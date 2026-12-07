@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="280dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/dialog_background"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/dialog_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SELECT USB DEVICE"
+        android:textColor="#FF00ffe7"
+        android:textSize="11sp"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.2"
+        android:layout_marginBottom="12dp"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#2200ffe7"
+        android:layout_marginBottom="8dp"/>
+
+    <ListView
+        android:id="@+id/dialog_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="#1100ffe7"
+        android:dividerHeight="1dp"/>
+
+    <TextView
+        android:id="@+id/dialog_dismiss"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="12dp"
+        android:text="DISMISS"
+        android:textColor="#FF00ffe7"
+        android:textSize="11sp"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.2"
+        android:gravity="center"
+        android:background="@drawable/rounded_button"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>

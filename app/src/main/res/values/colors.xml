@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RealDriver VR colour palette -->
+    <color name="bg">#FF050709</color>
+    <color name="panel">#FF0a0e14</color>
+    <color name="accent">#FF00ffe7</color>
+    <color name="accent2">#FFff3c5f</color>
+    <color name="accent3">#FFffd600</color>
+    <color name="green">#FF00ff88</color>
+    <color name="text">#FFe0f0ff</color>
+    <color name="dim">#FF4a6070</color>
+    <color name="border">#2900ffe7</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

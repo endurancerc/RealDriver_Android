@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    REALDRIVER wordmark for the splash screen.
+    "REAL" in cyan (#00E5FF), "DRIVER" in red (#FF3D6B).
+    Viewport is cropped tightly to the letter bounds (170 × 26 units)
+    so the letters fill the drawable at the declared dp size.
+    At 320 × 49dp this closely matches the 36sp login-screen logo.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="49dp"
+    android:viewportWidth="170"
+    android:viewportHeight="26">
+
+    <!-- ── REAL (cyan) ──────────────────────────────────────── -->
+
+    <!-- R -->
+    <path android:fillColor="#FF00E5FF"
+        android:pathData="
+        M2,1 h6 v4 h-6 z
+        M2,5 h2 v14 h-2 z
+        M8,1 h2 v2 h-2 z
+        M10,3 h2 v2 h-2 z
+        M12,5 h2 v4 h-2 z
+        M10,9 h2 v2 h-2 z
+        M8,11 h2 v2 h-2 z
+        M6,13 h2 v6 h-2 z
+        M8,15 h4 v4 h-4 z"/>
+
+    <!-- E -->
+    <path android:fillColor="#FF00E5FF"
+        android:pathData="
+        M18,1 h10 v3 h-10 z
+        M18,1 h2 v18 h-2 z
+        M18,9 h8 v3 h-8 z
+        M18,16 h10 v3 h-10 z"/>
+
+    <!-- A -->
+    <path android:fillColor="#FF00E5FF"
+        android:pathData="
+        M38,1 h4 v3 h-4 z
+        M36,4 h2 v2 h-2 z
+        M40,4 h2 v2 h-2 z
+        M34,6 h2 v13 h-2 z
+        M42,6 h2 v13 h-2 z
+        M34,11 h10 v3 h-10 z"/>
+
+    <!-- L -->
+    <path android:fillColor="#FF00E5FF"
+        android:pathData="
+        M50,1 h2 v18 h-2 z
+        M50,16 h10 v3 h-10 z"/>
+
+    <!-- ── DRIVER (red) ─────────────────────────────────────── -->
+
+    <!-- D -->
+    <path android:fillColor="#FFFF3D6B"
+        android:pathData="
+        M68,1 h6 v3 h-6 z
+        M68,1 h2 v18 h-2 z
+        M74,1 h2 v2 h-2 z
+        M76,3 h2 v2 h-2 z
+        M78,5 h2 v8 h-2 z
+        M76,13 h2 v2 h-2 z
+        M74,15 h2 v2 h-2 z
+        M68,16 h6 v3 h-6 z"/>
+
+    <!-- R -->
+    <path android:fillColor="#FFFF3D6B"
+        android:pathData="
+        M86,1 h6 v4 h-6 z
+        M86,5 h2 v14 h-2 z
+        M92,1 h2 v2 h-2 z
+        M94,3 h2 v2 h-2 z
+        M96,5 h2 v4 h-2 z
+        M94,9 h2 v2 h-2 z
+        M92,11 h2 v2 h-2 z
+        M90,13 h2 v6 h-2 z
+        M92,15 h4 v4 h-4 z"/>
+
+    <!-- I -->
+    <path android:fillColor="#FFFF3D6B"
+        android:pathData="
+        M104,1 h8 v3 h-8 z
+        M107,1 h2 v18 h-2 z
+        M104,16 h8 v3 h-8 z"/>
+
+    <!-- V -->
+    <path android:fillColor="#FFFF3D6B"
+        android:pathData="
+        M118,1 h2 v10 h-2 z
+        M128,1 h2 v10 h-2 z
+        M120,11 h2 v2 h-2 z
+        M126,11 h2 v2 h-2 z
+        M122,13 h2 v2 h-2 z
+        M124,13 h2 v2 h-2 z
+        M122,15 h4 v4 h-4 z"/>
+
+    <!-- E -->
+    <path android:fillColor="#FFFF3D6B"
+        android:pathData="
+        M136,1 h10 v3 h-10 z
+        M136,1 h2 v18 h-2 z
+        M136,9 h8 v3 h-8 z
+        M136,16 h10 v3 h-10 z"/>
+
+    <!-- R -->
+    <path android:fillColor="#FFFF3D6B"
+        android:pathData="
+        M152,1 h6 v4 h-6 z
+        M152,5 h2 v14 h-2 z
+        M158,1 h2 v2 h-2 z
+        M160,3 h2 v2 h-2 z
+        M162,5 h2 v4 h-2 z
+        M160,9 h2 v2 h-2 z
+        M158,11 h2 v2 h-2 z
+        M156,13 h2 v6 h-2 z
+        M158,15 h4 v4 h-4 z"/>
+
+</vector>

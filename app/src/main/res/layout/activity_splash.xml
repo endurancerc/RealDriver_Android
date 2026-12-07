@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF050A0E">
+
+    <!-- Grid + scanlines background -->
+    <com.endurancerc.realdriver.ui.CyberGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Pulsing top border bar -->
+    <View
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@drawable/gradient_topbar"
+        android:layout_gravity="top"/>
+
+    <!-- Centered logo group -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- REAL + DRIVER on one line -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.endurancerc.realdriver.ui.GlowTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REAL"
+                android:textColor="#FF00E5FF"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.15"/>
+
+            <com.endurancerc.realdriver.ui.GlowTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DRIVER"
+                android:textColor="#FFFF3D6B"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.15"/>
+
+        </LinearLayout>
+
+        <!-- Spinner + label -->
+        <com.endurancerc.realdriver.ui.CyberSpinnerView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginTop="36dp"/>
+
+        <TextView
+            android:id="@+id/loadingLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="LOADING..."
+            android:textColor="#AA00E5FF"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.3"/>
+
+    </LinearLayout>
+
+    <!-- Bottom status bar -->
+
+</FrameLayout>

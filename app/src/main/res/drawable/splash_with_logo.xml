@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Dark background -->
+    <item>
+        <color android:color="#FF050A0E"/>
+    </item>
+
+    <!-- REALDRIVER wordmark centered at its intrinsic 320×49dp size -->
+    <item
+        android:gravity="center"
+        android:drawable="@drawable/splash_logo"/>
+
+</layer-list>

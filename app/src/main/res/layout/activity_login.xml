@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF050A0E">
+
+    <!-- Layer 0: Grid + scanlines background -->
+    <com.endurancerc.realdriver.ui.CyberGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Layer 1: Main content -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- TOP HEADER PULSE BAR -->
+        <View
+            android:id="@+id/headerBar"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@drawable/gradient_topbar"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- LOGO GROUP -->
+        <LinearLayout
+            android:id="@+id/logoLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/cyberCard"
+            app:layout_constraintVertical_bias="0.6">
+
+            <com.endurancerc.realdriver.ui.GlowTextView
+                android:id="@+id/logoReal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REAL"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.15"
+                android:textColor="#FF00E5FF"/>
+
+            <com.endurancerc.realdriver.ui.GlowTextView
+                android:id="@+id/logoDriver"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DRIVER"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.15"
+                android:textColor="#FFFF3D6B"/>
+
+        </LinearLayout>
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/subtitleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="&#9658;  PILOT AUTHENTICATION SYSTEM  &#9668;"
+            android:textColor="#FF4A7888"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.25"
+            app:layout_constraintTop_toBottomOf="@id/logoLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="4dp"/>
+
+        <!-- CYBER CARD (login panel) -->
+        <com.endurancerc.realdriver.ui.CyberCardView
+            android:id="@+id/cyberCard"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="28dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_bias="0.52">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- EMAIL -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="//"
+                        android:textColor="#FFFF3D6B"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.3"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" EMAIL"
+                        android:textColor="#FF00E5FF"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.3"/>
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/emailInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="pilot@domain.com"
+                    android:textColor="#FF00E5FF"
+                    android:textColorHint="#FF4A7888"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace"
+                    android:background="@drawable/cyber_input"
+                    android:paddingHorizontal="14dp"
+                    android:gravity="center_vertical"
+                    android:inputType="textEmailAddress"
+                    android:imeOptions="actionNext"
+                    android:autofillHints="emailAddress"
+                    android:importantForAutofill="yes"/>
+
+                <!-- PASSWORD -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="//"
+                        android:textColor="#FFFF3D6B"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.3"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" PASSWORD"
+                        android:textColor="#FF00E5FF"
+                        android:textSize="9sp"
+                        android:fontFamily="monospace"
+                        android:letterSpacing="0.3"/>
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/passwordInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="••••••••"
+                    android:textColor="#FF00E5FF"
+                    android:textColorHint="#FF4A7888"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace"
+                    android:background="@drawable/cyber_input"
+                    android:paddingHorizontal="14dp"
+                    android:gravity="center_vertical"
+                    android:inputType="textPassword"
+                    android:imeOptions="actionDone"
+                    android:autofillHints="password"
+                    android:importantForAutofill="yes"/>
+
+                <!-- ERROR banner -->
+                <TextView
+                    android:id="@+id/authError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#FFFF3D6B"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.1"
+                    android:layout_marginTop="10dp"
+                    android:padding="6dp"
+                    android:background="@drawable/cyber_input"
+                    android:visibility="gone"/>
+
+                <!-- LOGIN button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/enterBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="[ LOGIN ]"
+                    android:textColor="#FF00E5FF"
+                    android:textSize="11sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.2"
+                    android:background="@drawable/cyber_button"
+                    android:layout_marginTop="14dp"
+                    android:stateListAnimator="@null"/>
+
+                <!-- CREATE ACCOUNT button -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/registerBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="[ CREATE ACCOUNT ]"
+                    android:textColor="#FF4A7888"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.15"
+                    android:background="@drawable/cyber_input"
+                    android:layout_marginTop="8dp"
+                    android:stateListAnimator="@null"/>
+
+            </LinearLayout>
+
+        </com.endurancerc.realdriver.ui.CyberCardView>
+
+        <!-- BOTTOM STATUS BAR -->
+        <LinearLayout
+            android:id="@+id/statusBar"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:background="#F0050A0E"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <com.endurancerc.realdriver.ui.BlinkDotView
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="8dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SYS.ONLINE · REALDRIVER v2.43 · ENDURANCE R/C"
+                android:textColor="#FF2A5060"
+                android:textSize="8sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.2"/>
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

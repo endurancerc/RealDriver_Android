@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The 32 Servo Controller serves HTTP (control + MJPEG) on its local SoftAP.
+         The controller IP is user-configurable in Settings, so cleartext is permitted
+         for direct device connections. Firebase / WebRTC use their own secure transports. -->
+    <base-config cleartextTrafficPermitted="true"/>
+</network-security-config>
