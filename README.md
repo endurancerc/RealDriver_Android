@@ -16,4 +16,6 @@
 - On-Screen virtual joystick
 - Compatible with the PC/Web version of RealDriver
 
+<p align="center">
 <img src="https://github.com/endurancerc/RealDriver_Android/blob/main/ss1.png" alt="Description" width="300">
+</p>
