@@ -1,6 +1,6 @@
-# RealDriver
+# RealDriver for Android
 
-## This is a massive update to the Android version of RealDriver.
+## This is a massive update to the Android version of RealDriver
 
 ### This version supports:
 - User registration via FireBase
@@ -8,9 +8,10 @@
 - Direct to 32 Servo Controller V2 WiFi connections (ADHOC WiFi)
 - System Log
 - Auto answer remote connections
-- Shows other online users
-- Joystick support - requires a USB OTG adapter. Can you standard PC joysticks or game controllers. Map two axis and control sensitivity.
+- Shows other online users for quick connections
+- External joystick support
 - Channel output filter
 - Set min/mid/max servo points
-- Telemetry - Phone GPS and Accelerometer data sent to FireBase (Does not currently support the 32 Servo Controller V2 onboard sensors, this feature is coming soon)
-- On-Screen virtual thumb joystick
+- Telemetry - Phone GPS and Accelerometer data sent to FireBase (Does not currently support the 32 Servo Controller V2 IMU or GPS, this feature is coming soon)
+- On-Screen virtual joystick
+- Compatible with the PC/Web version of RealDriver
